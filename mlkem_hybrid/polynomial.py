@@ -7,8 +7,9 @@ function here works on arbitrary batch shapes, which is what lets K-PKE run
 without Python-level loops over polynomials.
 
 The NTT follows FIPS 203 Algorithms 9-12 exactly. ML-KEM uses an
-*incomplete* NTT: because 256 does not divide q - 1 = 3328 (only 128 does),
-X^256 + 1 splits into 128 quadratic factors X^2 - zeta^(2 BitRev7(i) + 1)
+*incomplete* NTT: splitting X^256 + 1 into linear factors would need a
+primitive 512th root of unity, and 512 does not divide q - 1 = 3328
+(= 13 * 256). With only a 256th root (zeta = 17), X^256 + 1 splits into 128 quadratic factors X^2 - zeta^(2 BitRev7(i) + 1)
 rather than 256 linear ones. So after 7 butterfly layers each "coefficient
 pair" (f[2i], f[2i+1]) is an element of Z_q[X]/(X^2 - gamma_i), and
 multiplication in the NTT domain is 128 small degree-1 products
