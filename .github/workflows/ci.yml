@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests (downloads NIST ACVP and X-Wing vectors)
+        run: python -m pytest -v
+      - name: Known-answer tests via CLI
+        run: python -m mlkem_hybrid kat
+      - name: Evaluation smoke test
+        run: python scripts/evaluate.py --quick

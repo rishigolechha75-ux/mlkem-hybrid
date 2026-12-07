@@ -1,0 +1,4 @@
+-r requirements.txt
+kyber-py==1.2.0
+matplotlib==3.11.2
+pytest==9.2.0
